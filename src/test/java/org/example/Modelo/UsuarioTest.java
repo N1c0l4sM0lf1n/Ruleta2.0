@@ -8,44 +8,33 @@ public class UsuarioTest {
     @Test
     void depositarMontoNegativo_lanzaExcepcion() {
         Usuario u = new Usuario("a", "b", "c");
-
-        assertThrows(IllegalArgumentException.class, () ->
-                u.depositar(-10));
+        assertThrows(IllegalArgumentException.class, () -> u.depositar(-10));
     }
 
     @Test
     void depositarCero_lanzaExcepcion() {
         Usuario u = new Usuario("a", "b", "c");
-
-        assertThrows(IllegalArgumentException.class, () ->
-                u.depositar(0));
+        assertThrows(IllegalArgumentException.class, () -> u.depositar(0));
     }
 
     @Test
-    void apostarMontoMayorAlSaldo_lanzaExcepcion() {
+    void apostar_montoMayorAlSaldo_lanzaExcepcion() {
         Usuario u = new Usuario("a", "b", "c");
-
         u.depositar(50);
-
-        assertThrows(IllegalArgumentException.class, () ->
-                u.apostar(100));
+        assertThrows(IllegalArgumentException.class, () -> u.apostar(100));
     }
 
     @Test
-    void apostarMontoValido_descuentaSaldo() {
+    void apostar_valido_descuentaSaldo() {
         Usuario u = new Usuario("a", "b", "c");
         u.depositar(100);
-
         u.apostar(40);
-
         assertEquals(60, u.getSaldo());
     }
 
     @Test
-    void setNombre_invalidoFalla() {
+    void setNombre_invalido_lanzaExcepcion() {
         Usuario u = new Usuario("a", "b", "c");
-
-        assertThrows(IllegalArgumentException.class, () ->
-                u.setNombre(""));
+        assertThrows(IllegalArgumentException.class, () -> u.setNombre(""));
     }
 }
